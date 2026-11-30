@@ -26,16 +26,16 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: daniel--gaiatoday4sure
+  name: daniel--admin-entitlements
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: daniel--gaiatoday4sure
+    namespace: daniel--admin-entitlements
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: auto_branch_pushes/daniel/gaiatoday4sure/ppluto-main/overlays/dev_eks
+    path: auto_branch_pushes/daniel/admin-entitlements/ppluto-main/overlays/dev_eks
     repoURL: https://github.com/ppluto-dev/argocd-deployments.git
     targetRevision: HEAD
   syncPolicy:
@@ -49,16 +49,16 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: ajinkyatalekar--redirect
+  name: daniel--gaiatoday4sure
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: ajinkyatalekar--redirect
+    namespace: daniel--gaiatoday4sure
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: auto_branch_pushes/ajinkyatalekar/redirect/ppluto-main/overlays/dev_eks
+    path: auto_branch_pushes/daniel/gaiatoday4sure/ppluto-main/overlays/dev_eks
     repoURL: https://github.com/ppluto-dev/argocd-deployments.git
     targetRevision: HEAD
   syncPolicy:
