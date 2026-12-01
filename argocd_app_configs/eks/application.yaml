@@ -26,16 +26,16 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: daniel--admin-accounts
+  name: ken--memory-7
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: daniel--admin-accounts
+    namespace: ken--memory-7
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: auto_branch_pushes/daniel/admin-accounts/ppluto-main/overlays/dev_eks
+    path: auto_branch_pushes/ken/memory-7/ppluto-main/overlays/dev_eks
     repoURL: https://github.com/ppluto-dev/argocd-deployments.git
     targetRevision: HEAD
   syncPolicy:
@@ -49,16 +49,16 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: daniel--admin-users-dashboard
+  name: daniel--unsubscribe-button
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: daniel--admin-users-dashboard
+    namespace: daniel--unsubscribe-button
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: auto_branch_pushes/daniel/admin-users-dashboard/ppluto-main/overlays/dev_eks
+    path: auto_branch_pushes/daniel/unsubscribe-button/ppluto-main/overlays/dev_eks
     repoURL: https://github.com/ppluto-dev/argocd-deployments.git
     targetRevision: HEAD
   syncPolicy:
@@ -82,29 +82,6 @@ spec:
   project: default
   source:
     path: auto_branch_pushes/daniel/admin-ocr/ppluto-main/overlays/dev_eks
-    repoURL: https://github.com/ppluto-dev/argocd-deployments.git
-    targetRevision: HEAD
-  syncPolicy:
-    automated:
-      selfHeal: true
-      prune: true
-    syncOptions:
-      - CreateNamespace=true
-
----
-apiVersion: argoproj.io/v1alpha1
-kind: Application
-metadata:
-  name: daniel--admin-workflows
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io
-spec:
-  destination:
-    namespace: daniel--admin-workflows
-    server: https://kubernetes.default.svc
-  project: default
-  source:
-    path: auto_branch_pushes/daniel/admin-workflows/ppluto-main/overlays/dev_eks
     repoURL: https://github.com/ppluto-dev/argocd-deployments.git
     targetRevision: HEAD
   syncPolicy:
