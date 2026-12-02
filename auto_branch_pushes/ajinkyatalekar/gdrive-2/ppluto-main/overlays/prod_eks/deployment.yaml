@@ -30,10 +30,10 @@ spec:
 
       containers:
         - name: ppluto-main--prod-server
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:4fe2886afcde3be165956ba536d7612a67bc4bc7a78746ceda26af8be1de2313
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:d0c2bec4f3023ea4b3061bacaaaa340a8ce6113e47de05fbee6ada1e7fb95c2a
           envFrom:
             - secretRef:
-                name: ppluto-server-secret-f5dd5e6284
+                name: ppluto-server-secret-9cead1febe
                 optional: false
           env:
             - name: PPLUTO_SERVER_ARG_SERVER
@@ -72,7 +72,7 @@ spec:
               exec:
                 command: ["/bin/sh", "-c", "sleep 1800"]
         - name: ppluto-main--prod-client-tickerbell
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client-tickerbell:1cb1b1e43c07e649667c77df1d7dfa4c0ec89c8afeb0b7f1070fc68a2ba990ef
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client-tickerbell:e88e3d2470f6c01ebc239f0f25927066db198108be5e0786ed9259f7cdc88c8b
           ports:
             - containerPort: 5095
           readinessProbe:
@@ -104,7 +104,7 @@ spec:
               exec:
                 command: ["/bin/sh", "-c", "sleep 1800"]
         - name: ppluto-main--prod-client-terminal-x
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client-terminal-x:3b3643a9b19f476cb33f41eba8be3e02a40d3aac1105a86f841715187c5b6080
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client-terminal-x:32ca59572c453b090f29d131c191d1aa01b2d90c2b14bd56262aaa982f92a0fe
           ports:
             - containerPort: 5097
           env:
@@ -138,7 +138,7 @@ spec:
               exec:
                 command: ["/bin/sh", "-c", "sleep 1800"]
         - name: ppluto-main--prod-client
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client:8ba037120535b8f488a4b8eb506dba6fbaa5996368fe900f3a054662cd43f552
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client:250f758b7f8e472beafd7af1ab4df61d05d17293aae1af4cb61c62c1278c5514
           ports:
             - containerPort: 5280
           resources:
