@@ -33,7 +33,7 @@ spec:
         node.pluto.co/purpose: temporal
       containers:
         - name: ppluto-main-temporal-worker-hetzner
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:064eb863bfed00484ab940bc5b386c640a5ef3c5fbc9338cb00188b950ed3514
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:9cf9c67b8526f08ea21fcba1e67acd93b9f67496aaf16c91ae26fe0e67aca96e
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
