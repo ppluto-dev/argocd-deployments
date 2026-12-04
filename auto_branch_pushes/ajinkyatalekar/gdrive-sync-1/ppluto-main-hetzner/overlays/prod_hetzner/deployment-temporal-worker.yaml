@@ -33,10 +33,10 @@ spec:
         node.pluto.co/purpose: temporal
       containers:
         - name: ppluto-main-temporal-worker-hetzner
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:612aaddb6d30323e3562b950de67270923cd935a3f93e587eb95ea21e6f9aef8
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:37ef2bfb9ca1439bf825ca1cfc0a70c66db96a5c844d5b891855fc96d328fb8e
           envFrom:
             - secretRef:
-                name: ppluto-server-secret-9cead1febe
+                name: ppluto-server-secret-9a747812a1
                 optional: false
           ports:
             - name: metrics-app
@@ -65,12 +65,12 @@ spec:
             - name: PLUTO_MYSQL_READ_WRITE_URL
               valueFrom:
                 secretKeyRef:
-                  name: ppluto-server-secret-9cead1febe
+                  name: ppluto-server-secret-9a747812a1
                   key: PLUTO_MYSQL_PUBLIC_URL
             - name: PLUTO_MYSQL_READ_ONLY_URL
               valueFrom:
                 secretKeyRef:
-                  name: ppluto-server-secret-9cead1febe
+                  name: ppluto-server-secret-9a747812a1
                   key: PLUTO_MYSQL_PUBLIC_URL
           lifecycle:
             preStop:
