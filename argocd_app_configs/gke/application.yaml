@@ -26,16 +26,16 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: daniel--view-switcher
+  name: sachin--onprem-gaia-run-debug
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: daniel--view-switcher
+    namespace: sachin--onprem-gaia-run-debug
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: auto_branch_pushes/daniel/view-switcher/ppluto-main/overlays/dev_gke
+    path: auto_branch_pushes/sachin/onprem-gaia-run-debug/ppluto-main/overlays/dev_gke
     repoURL: https://github.com/ppluto-dev/argocd-deployments.git
     targetRevision: HEAD
   syncPolicy:
