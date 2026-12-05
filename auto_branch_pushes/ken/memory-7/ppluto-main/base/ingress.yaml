@@ -46,6 +46,13 @@ spec:
                 name: ppluto-main-service-active
                 port:
                   number: 83
+          - path: /api/client-docs
+            pathType: Prefix
+            backend:
+              service:
+                name: ppluto-main-service-active
+                port:
+                  number: 83
           - path: /api/tawk-webhook
             pathType: Prefix
             backend:
@@ -186,7 +193,7 @@ spec:
               service:
                 name: ppluto-main-service-active
                 port:
-                  number: 5095
+                  number: 5097
 
     - host: "*.{{.THETERMINALX_COM_DOMAIN}}"
       http: *terminalx-common-rules

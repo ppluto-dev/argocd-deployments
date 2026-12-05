@@ -32,7 +32,7 @@ spec:
             - name: OPENFGA_DATASTORE_URI
               valueFrom:
                 secretKeyRef:
-                  name: ppluto-server-secret-f5dd5e6284
+                  name: ppluto-server-secret-9a747812a1
                   key: PLUTO_OPENFGA_MYSQL_PUBLIC_URL
             # Pool caps (OpenFGA defaults, pinned): 30 open/pod x 2 replicas = 60
             # conns here, on top of GKE's 90, vs MySQL max_connections 4030.
@@ -47,6 +47,14 @@ spec:
             - name: OPENFGA_METRICS_ENABLED
               value: "true"
             - name: OPENFGA_LIST_OBJECTS_DEADLINE
+              value: "0s"
+            - name: OPENFGA_LIST_USERS_DEADLINE
+              value: "0s"
+            - name: OPENFGA_LIST_USERS_MAX_RESULTS
+              value: "0"
+            - name: OPENFGA_REQUEST_TIMEOUT
+              value: "0s"
+            - name: OPENFGA_HTTP_UPSTREAM_TIMEOUT
               value: "0s"
           ports:
             - name: http
