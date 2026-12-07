@@ -15,7 +15,7 @@ spec:
       terminationGracePeriodSeconds: 60 # https://jenakim47.tistory.com/80
       containers:
         - name: ppluto-main--prod-misc
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ac771243313cae9ffaefdc2598c40595929077a53b378f80d1ad830417dca3fa
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:7484869190c61c007a9c761885e6f44043ecda31790fbafa795226becae2fa5a
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -61,7 +61,7 @@ spec:
       terminationGracePeriodSeconds: 60 # https://jenakim47.tistory.com/80
       containers:
         - name: ppluto-main--prod-misc
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ac771243313cae9ffaefdc2598c40595929077a53b378f80d1ad830417dca3fa
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:7484869190c61c007a9c761885e6f44043ecda31790fbafa795226becae2fa5a
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
