@@ -17,7 +17,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main--prod-server-crawling-thestreet
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -71,7 +71,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main--prod-server-aggregate-prompt-runs
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -110,7 +110,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-crawling-arrowpoint-broker-research-gs-jpm
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -149,7 +149,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-crawling-arrowpoint-broker-research-ms-c
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -188,7 +188,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-crawling-arrowpoint-broker-research-sector-c
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -227,7 +227,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-crawling-arrowpoint-broker-research-ubs-barc
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -266,7 +266,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-crawling-arrowpoint-broker-research-arb-ciq
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -305,7 +305,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-crawling-pluto-broker-research-email
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -344,7 +344,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-check-payment
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -384,7 +384,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main--prod-server-crawling-worker
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -443,7 +443,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-temporal-worker
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -520,7 +520,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-temporal-worker-main-high-priority
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -601,7 +601,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-temporal-worker-main-medium-priority
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -686,7 +686,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-temporal-worker-main-test
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -773,7 +773,7 @@ spec:
         - name: gitlab-container-registry
       containers:
         - name: ppluto-main-temporal-worker-main-medium-priority-test
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ccd2b81270a59adeb0263c09e4a89b02e252139f0d988b367936bb35fc9bc3b0
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:5a89682d2e46069c2fd7741673fb9b6b2b804b9b5921dd4f28be359aa288579d
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
