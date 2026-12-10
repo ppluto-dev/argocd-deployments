@@ -30,7 +30,7 @@ spec:
 
       containers:
         - name: ppluto-main--prod-server
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:ba5ec4520fd2c92cedea960031a8f73069bcec58766926cfb5f09e2aebcf6722
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-server:dfb71f9f240821aa3f6099a213a3f83661ca3ff6348925cbc344d32cac2e84f8
           envFrom:
             - secretRef:
                 name: ppluto-server-secret-9a747812a1
@@ -72,7 +72,7 @@ spec:
               exec:
                 command: ["/bin/sh", "-c", "sleep 1800"]
         - name: ppluto-main--prod-client-tickerbell
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client-tickerbell:ed5c76e3e19e95944da0b8978dbf3e0d9f1b8e2a6416905822e3cfad7d2758a8
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client-tickerbell:f77f981aabff636b1f04fd08f512cbc60b3592abcfa748f5e8c70244fcf515f2
           ports:
             - containerPort: 5095
           readinessProbe:
@@ -104,7 +104,7 @@ spec:
               exec:
                 command: ["/bin/sh", "-c", "sleep 1800"]
         - name: ppluto-main--prod-client-terminal-x
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client-terminal-x:d0e17dab2d522d38af4485c4d7b001aa09ec201f2653fea2d2b8697ae4b130af
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client-terminal-x:241b8e8847c9b0a82c9a67740585cfaa914d6353b06d951ccf3cee59f32f6c2d
           ports:
             - containerPort: 5097
           env:
@@ -138,7 +138,7 @@ spec:
               exec:
                 command: ["/bin/sh", "-c", "sleep 1800"]
         - name: ppluto-main--prod-client
-          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client:c06e7524a9a963540e86675d68217adb64e29a316267d7cc6c5fdd207a84bb17
+          image: registry.gitlab.com/ppluto-dev/ppluto-main/prod-client:312bb9e4c5b6d34db8d435f214159539c677b746b02cb9d30dc49b9f1161d216
           ports:
             - containerPort: 5280
           resources:
