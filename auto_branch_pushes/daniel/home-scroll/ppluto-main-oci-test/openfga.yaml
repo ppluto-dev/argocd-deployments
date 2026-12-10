@@ -1,0 +1,104 @@
+# OCI test cluster (worker.yaml + this file), applied by hand; not in CI.
+#
+# Setup / bump (both kubeconfigs on hand):
+#   H=~/.kube/hetzner-temporal.yaml; O=~/.kube/oci-temporal.yaml
+#   D=deploy/ppluto-main-temporal-worker-hetzner
+#   S=$(KUBECONFIG=$H kubectl get $D -o jsonpath='{.spec.template.spec.containers[0].envFrom[0].secretRef.name}')
+#   KUBECONFIG=$H kubectl get secret $S -o json | jq '{apiVersion,kind,type,data,metadata:{name:"ppluto-server-secret"}}' | KUBECONFIG=$O kubectl apply -f -
+#   KUBECONFIG=$H kubectl get secret gitlab-container-registry -o json | jq '{apiVersion,kind,type,data,metadata:{name}}' | KUBECONFIG=$O kubectl apply -f -
+#   TAG=$(KUBECONFIG=$H kubectl get $D -o jsonpath='{.spec.template.spec.containers[0].image}' | cut -d: -f2)
+#   KUBECONFIG=$O kubectl apply -f openfga.yaml
+#   sed "s/SET_IMAGE_TAG/$TAG/" worker.yaml | KUBECONFIG=$O kubectl apply -f -
+---
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: ppluto-openfga
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: ppluto-openfga
+  replicas: 2
+  revisionHistoryLimit: 2
+  template:
+    metadata:
+      labels:
+        app: ppluto-openfga
+    spec:
+      containers:
+        - name: openfga
+          image: openfga/openfga:v1.18.1
+          args: ["run"]
+          env:
+            - name: OPENFGA_DATASTORE_ENGINE
+              value: mysql
+            - name: OPENFGA_DATASTORE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: ppluto-server-secret
+                  key: PLUTO_OPENFGA_MYSQL_PUBLIC_URL
+            # 30 open/pod x 2 replicas = 60 conns, on top of GKE's 90 and Hetzner's 60.
+            - name: OPENFGA_DATASTORE_MAX_OPEN_CONNS
+              value: "30"
+            - name: OPENFGA_DATASTORE_MAX_IDLE_CONNS
+              value: "10"
+            - name: OPENFGA_PLAYGROUND_ENABLED
+              value: "false"
+            - name: OPENFGA_LOG_FORMAT
+              value: json
+            - name: OPENFGA_METRICS_ENABLED
+              value: "true"
+            - name: OPENFGA_LIST_OBJECTS_DEADLINE
+              value: "0s"
+            - name: OPENFGA_LIST_USERS_DEADLINE
+              value: "0s"
+            - name: OPENFGA_LIST_USERS_MAX_RESULTS
+              value: "0"
+            - name: OPENFGA_REQUEST_TIMEOUT
+              value: "0s"
+            - name: OPENFGA_HTTP_UPSTREAM_TIMEOUT
+              value: "0s"
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: grpc
+              containerPort: 8081
+            - name: metrics
+              containerPort: 2112
+          readinessProbe:
+            httpGet:
+              port: 8080
+              path: /healthz
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              port: 8080
+              path: /healthz
+            timeoutSeconds: 5
+            failureThreshold: 6
+            initialDelaySeconds: 15
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 1
+              memory: 1Gi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ppluto-openfga-service
+  namespace: default
+spec:
+  selector:
+    app: ppluto-openfga
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+    - name: grpc
+      port: 8081
+      targetPort: 8081
