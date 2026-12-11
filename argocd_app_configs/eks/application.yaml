@@ -26,16 +26,16 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: daniel--workflow-access-server
+  name: sachin--onprem-debug-logs
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: daniel--workflow-access-server
+    namespace: sachin--onprem-debug-logs
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: auto_branch_pushes/daniel/workflow-access-server/ppluto-main/overlays/dev_eks
+    path: auto_branch_pushes/sachin/onprem-debug-logs/ppluto-main/overlays/dev_eks
     repoURL: https://github.com/ppluto-dev/argocd-deployments.git
     targetRevision: HEAD
   syncPolicy:
@@ -49,16 +49,16 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: sachin--gaia-deprecate-gemini-4-argon
+  name: daniel--workflow-access-server
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
   destination:
-    namespace: sachin--gaia-deprecate-gemini-4-argon
+    namespace: daniel--workflow-access-server
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: auto_branch_pushes/sachin/gaia-deprecate-gemini-4-argon/ppluto-main/overlays/dev_eks
+    path: auto_branch_pushes/daniel/workflow-access-server/ppluto-main/overlays/dev_eks
     repoURL: https://github.com/ppluto-dev/argocd-deployments.git
     targetRevision: HEAD
   syncPolicy:
